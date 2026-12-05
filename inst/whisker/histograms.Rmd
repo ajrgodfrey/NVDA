@@ -1,0 +1,9 @@
+
+```{r}  
+#| label: "{{DataName}}Histograms"
+#| fig-cap: "Histograms for {{ResponseName}} separated by {{FactorName}}."
+{{DataName}} |>
+  ggplot(aes(x = {{ResponseName}})) +
+  geom_histogram() +
+  facet_wrap(vars({{FactorName}}))
+``` 

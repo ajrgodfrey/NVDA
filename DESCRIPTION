@@ -9,12 +9,21 @@ License: GPL (>= 3)
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 RoxygenNote: 7.2.3
-URL: https://github.com/ajrgodfrey/NVDA
+URL: https://github.com/ajrgodfrey/NVDA, https://ajrgodfrey.github.io/NVDA/
 BugReports: https://github.com/ajrgodfrey/NVDA/issues
 Imports: 
-    BrailleR (>= 1.1.0)
+    BrailleR (>= 1.1.0),
+    broom,
+    dplyr,
+    emmeans,
+    ggplot2,
+    knitr,
+    lmtest,
+    multcomp,
+    rstatix,
+    whisker
 Remotes: 
     ajrgodfrey/BrailleR
 Suggests: 
     spelling
-Language: en-US
+Language: en-UK

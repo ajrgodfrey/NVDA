@@ -1,0 +1,34 @@
+
+```{r}
+#| label: "Plot{{DataName}}"
+#| fig-cap: ""
+{{DataName}} |> ggplot(aes(y={{ResponseName}}, x={{PredictorName}})) + geom_point() + geom_smooth()
+```
+
+
+
+
+```{r}
+#| label: "{{DataName}}.poly"
+{{DataName}}.poly6 <- lm({{ResponseName}} ~ poly({{PredictorName}}, 6), data = {{DataName}})
+{{DataName}}.poly6 |> anova()
+# choose the right degree here and modify accordingly
+{{DataName}}.poly6.raw <- lm({{ResponseName}} ~ poly({{PredictorName}}, 6, raw=TRUE), data = {{DataName}})
+```
+
+
+```{r}
+#| label: "plot{{DataName}}.lm"
+#| fig-cap: "Residual analysis for {{DataName}}.poly"
+library(ggfortify)
+# should really change the following to the preferred model
+{{DataName}}.poly6 |> autoplot()
+```
+
+```{r}
+#| label: "Plot{{DataName}}FittedPoly"
+#| fig-cap: ""
+{{DataName}} |> ggplot(aes(y={{ResponseName}}, x={{PredictorName}})) + geom_point() + geom_smooth(    method = "lm",
+    formula = y ~ poly(x, degree = 6))
+# fix the degree here
+```

@@ -1,0 +1,139 @@
+
+```{r}
+#| label: setup
+#| include: FALSE
+knitr::opts_chunk$set(
+  echo = FALSE,        # Hide R code
+  fig.align = "center", # Centre figures
+  fig.width = 7,       # Default figure width in inches
+  comment = NA         # Remove ## from output
+)
+```
+
+## Basic summary measures for {{VarName}}
+
+```{r}
+#| label: "{{VarName}}BasicSummaries"
+{{VarName}} = {{DataName}}${{VarName}}
+{{VarName}}.count = {{VarName}} |> length()
+{{VarName}}.unique = {{VarName}} |> unique() |> length()
+{{VarName}}.Nobs = sum(!is.na({{VarName}}))
+{{VarName}}.Nmiss = sum(is.na({{VarName}}))
+{{VarName}}.mean = {{VarName}} |> mean(na.rm = TRUE)
+{{VarName}}.tmean5 = {{VarName}} |> mean(trim =0.025, na.rm = TRUE)
+{{VarName}}.tmean10 = {{VarName}} |> mean(trim =0.05, na.rm = TRUE)
+{{VarName}}.IQR = {{VarName}} |> IQR(na.rm = TRUE)
+{{VarName}}.sd = {{VarName}} |> sd(na.rm = TRUE)
+{{VarName}}.var = {{VarName}} |> var(na.rm = TRUE)
+library(moments)
+{{VarName}}.skew = {{VarName}} |> moments::skewness(na.rm = TRUE)
+{{VarName}}.kurt = {{VarName}} |> moments::kurtosis(na.rm = TRUE)
+```
+
+### Counts
+
+`r {{VarName}}.count` values in all, made up of
+`r {{VarName}}.unique` unique values,
+`r {{VarName}}.Nobs` observed, and
+`r {{VarName}}.Nmiss` missing values.   
+
+### Measures of location
+
+Data | all | 5% trimmed | 10% trimmed
+----- | ------ | ----- | ------
+Mean | `r {{VarName}}.mean` | `r {{VarName}}.tmean5` | `r {{VarName}}.tmean10`
+
+### Quantiles
+
+```{r}
+#| label: "{{VarName}}Quantiles1"
+Quantiles=quantile({{VarName}}, na.rm=TRUE)
+QList=c("Minimum", "Lower Quartile", "Median", "Upper Quartile", "Maximum")
+data.frame(Quantile=QList, Value=Quantiles[1:5]) |> kable(digits=4)
+```
+
+
+### Measures of spread
+
+Measure | IQR | Standard deviation | Variance
+-------- | ------ | -------- | ------
+Value | `r {{VarName}}.IQR` | `r {{VarName}}.sd` | `r {{VarName}}.var`   
+
+
+## Basic univariate graphs    
+### Histogram    
+
+```{r}
+#| label: "{{VarName}}Hist"
+#| fig-cap: "Histogram of {{VarName}}"
+#| fig-height: 5
+{{DataName}} |> ggplot(aes(x = {{ResponseName}})) + geom_histogram() 
+```   
+
+
+### Boxplot    
+
+```{r}
+#| label: "{{VarName}}Boxplot"
+#| fig-cap: "Boxplot of {{VarName}}"
+#| fig-height: 3.5
+{{DataName}} |> ggplot()  + aes(x = {{VarName}}) +
+    geom_boxplot() +
+    coord_flip() +
+    labs(title = "Boxplot of {{VarName}}", x = NULL, y = NULL)
+```
+## Assessing normality
+
+### Formal tests for normality
+
+```{r}
+#| label:  NormalityTests
+library(nortest)
+SW = shapiro.test({{VarName}})
+AD = nortest::ad.test({{VarName}})
+CV = nortest::cvm.test({{VarName}})
+LI = nortest::lillie.test({{VarName}})
+PE = nortest::pearson.test({{VarName}})
+SF = nortest::sf.test({{VarName}})
+data.frame(
+  Statistic = c(
+    SW$statistic,    AD$statistic,    CV$statistic,
+    LI$statistic,    PE$statistic,    SF$statistic  ),
+  `P Value` = c(    SW$p.value,
+    AD$p.value,    CV$p.value,    LI$p.value,
+    PE$p.value,    SF$p.value  ),
+  row.names = c(    "Shapiro-Wilk",
+    "Anderson-Darling",    "Cramer-von Mises",    "Lilliefors (Kolmogorov-Smirnov)",
+    "Pearson chi-square",    "Shapiro-Francia"  )
+) |> kable()
+
+```
+
+
+### Normality plot    
+
+```{r}
+#| label: "{{VarName}}NormPlot"
+#| fig-cap: "Normality plot for {{VarName}}"
+#| fig-height: 7
+{{DataName}} |> ggplot() + aes(sample = {{VarName}}) +   stat_qq() +
+    stat_qq_line() +
+    labs(title = "Normal Q-Q Plot of {{VarName}}")
+```
+
+## Formal tests of moments
+
+```{r}
+#| label: "{{VarName}}MomentsTests"
+library(moments)
+AG = moments::agostino.test({{VarName}})
+AN = moments::anscombe.test({{VarName}})
+data.frame(
+  Statistic = c(AG$statistic, AN$statistic),
+  Z = c(AG$statistic, AN$statistic),
+  `P Value` = c(AG$p.value, AN$p.value),
+  row.names = c("D'Agostino skewness", "Anscombe-Glynn kurtosis")
+) |> kable()
+```
+
+

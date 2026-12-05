@@ -1,0 +1,18 @@
+
+```{r}
+#| label: "{{DataName}}.lm.reduced"
+{{DataName}}.lm.reduced = step(
+  {{DataName}}.lm,
+  direction = "backward",
+  test = "F"
+)
+{{DataName}}.lm.reduced |> anova()
+```
+
+
+```{r}
+#| label: "plot{{DataName}}.lm"
+#| fig-cap: "Residual analysis for {{DataName}}.lm"
+library(ggfortify)
+{{DataName}}.lm.reduced |> autoplot()
+```
