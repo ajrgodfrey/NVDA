@@ -1,0 +1,42 @@
+
+```{r}
+#| label: "{{DataName}}.lm"
+library(broom)
+
+{{DataName}}.lm.12 = lm(
+  {{ResponseName}} ~ {{Predictor1Name}} + {{Predictor2Name}},
+  data = {{DataName}}
+)
+{{DataName}}.lm.aug = {{DataName}}.lm.12 |> augment()
+{{DataName}}.lm.12 |> summary()
+```
+
+```{r}
+#| label: "{{DataName}}.anova"
+{{DataName}}.lm.21 = lm(
+  {{ResponseName}} ~ {{Predictor2Name}} + {{Predictor1Name}},
+  data = {{DataName}}
+)
+
+anova({{DataName}}.lm.12) |> kable(
+  caption = "ANOVA with {{Predictor1Name}} entered before {{Predictor2Name}}."
+)
+anova({{DataName}}.lm.21) |> kable(
+  caption = "ANOVA with {{Predictor2Name}} entered before {{Predictor1Name}}."
+)
+```
+
+```{r}
+#| label: "glance{{DataName}}.lm"
+{{DataName}}.lm.12 |> glance() |> kable(
+  caption = "Summary statistics for the two-predictor model for {{DataName}}."
+)
+```
+
+```{r}
+#| label: "plot{{DataName}}.lm"
+#| fig-cap: "Residual analysis for the two-predictor model for {{DataName}}."
+library(ggfortify)
+{{DataName}}.lm.12 |> autoplot()
+```
+

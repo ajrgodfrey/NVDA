@@ -1,0 +1,14 @@
+
+## Chi-squared Test of Independence
+
+Description: Tests whether the two categorical factors are independent.
+
+```{r}
+#| label: "{{DataName}}.chisq"
+{{DataName}}.chisq = with(
+  {{DataName}},
+  chisq.test(table({{Factor1Name}}, {{Factor2Name}}))
+)
+{{DataName}}.chisq
+```
+
