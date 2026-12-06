@@ -9,11 +9,11 @@
 #' @format A named list. Names are template filenames; each element is a
 #'   character vector of replacement field names.
 #' @examples
-#' names(whisker_list)
-#' whisker_list[["GetData.Rmd"]]
+#' names(WhiskerList)
+#' WhiskerList[["GetData.Rmd"]]
 #' @keywords internal
 #' @export
-whisker_list <- list(
+WhiskerList <- list(
   "ANCOVA.Rmd" = c("DataName", "ResponseName", "Covariate", "FactorName"),
   "Bartlett.Rmd" = c("DataName", "ResponseName", "FactorName"),
   "Boxplots.Rmd" = c("DataName", "ResponseName", "FactorName"),

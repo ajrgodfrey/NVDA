@@ -55,7 +55,7 @@ UseTemplate <- function(file, find = NULL, replace = NULL) {
 
 .ChooseTemplate <- function() {
   if (interactive()) {
-    Templates <- names(whisker_list)
+    Templates <- names(WhiskerList)
 # bits chopped out here
   } else {
     .InteractiveOnly()

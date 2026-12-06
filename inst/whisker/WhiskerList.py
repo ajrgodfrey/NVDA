@@ -42,12 +42,12 @@ def write_r_script(templates: dict[str, list[str]], output_path: Path) -> None:
 #' @format A named list. Names are template filenames; each element is a
 #'   character vector of replacement field names.
 #' @examples
-#' names(whisker_list)
-#' whisker_list[["GetData.Rmd"]]
+#' names(WhiskerList)
+#' WhiskerList[["GetData.Rmd"]]
 #' @keywords internal
 #' @export
 """
-    output += "whisker_list <- list(\n"
+    output += "WhiskerList <- list(\n"
     output += ",\n".join(entries)
     output += "\n)\n" if entries else ")\n"
     output_path.write_text(output, encoding="utf-8")
