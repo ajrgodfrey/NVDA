@@ -2,3 +2,4 @@
 
 export(InQuotes)
 export(WhiskerList)
+export(NVDASetup)
