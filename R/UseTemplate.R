@@ -1,8 +1,7 @@
 # These functions were originally part of the BrailleR package. All active development moved to NVDA in Dec 2026
 # not complete
-# not fully documented
+# not documented
 
-#' @export
 UseTemplateList <- function(newfile, fileList, find = NULL, replace = NULL) {
   if (interactive()) {
     for (Template in fileList) {
@@ -19,7 +18,6 @@ UseTemplateList <- function(newfile, fileList, find = NULL, replace = NULL) {
 }
 
 
-#' @export
 UseTemplate <- function(file, find = NULL, replace = NULL) {
   if (interactive()) {
     TXT <- readLines(system.file(
@@ -44,7 +42,7 @@ UseTemplate <- function(file, find = NULL, replace = NULL) {
       paste0("Templates/", templateFile),
       package = "BrailleR"
     ))
-    OutText <- whisker.render(template = TXT, data = Changes)
+    OutText <- whisker::whisker.render(template = TXT, data = Changes)
     if (!is.null(NewFile)) {
       cat(OutText, file = NewFile)
       .NewFile(NewFile)
@@ -57,23 +55,8 @@ UseTemplate <- function(file, find = NULL, replace = NULL) {
 
 .ChooseTemplate <- function() {
   if (interactive()) {
-    Templates <- read.csv(system.file(
-      "Templates/templates.csv",
-      package = "BrailleR"
-    ))
-    Types <- as.character(unique(Templates$Type))
-    UserPrefType <- menu(Types, title = "Which type of template do you want?")
-    Subset <- Templates[Templates$Type == Types[UserPrefType], ]
-    UserPrefFile <- menu(Subset$Template, title = "Which template do you want?")
-    file <- Subset$Template[UserPrefFile]
-    message(paste(
-      "The",
-      file,
-      "uses the following terms that must be replaced:",
-      Subset$Changes[UserPrefFile],
-      "\nIt will ",
-      Subset$Description[UserPrefFile]
-    ))
+    Templates <- names(whisker_list)
+# bits chopped out here
   } else {
     .InteractiveOnly()
     file <- NULL

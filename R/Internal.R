@@ -6,41 +6,22 @@
   }
 }
 
-#' @export
-FindCSSFile <-
-  function(file) {
-    out <- NULL
-    if (file.exists(paste0(getOption("BrailleR.Folder"), "/css/", file))) {
-      out <- normalizePath(paste0(getOption("BrailleR.Folder"), "/css/", file))
-    }
-    if (file.exists(file)) {
-      out <- file
-    }
-    return(out)
-  }
 
 
 #' @title Internal functions for the BrailleR package
 #'
 #' @description Some functions that probably weren't really necessary, but proved useful at some stage.
 #'
-#' @usage FindCSSFile(file)
-#'
-#'
-#'
-#' InQuotes(x)
-#'
-#' nNonMissing(x)
+#' @usage InQuotes(x)
 #'
 #' @param x an object that is of the form needed by the internal function concerned.
-#' @param file a filename to look for in the user's css folder or locally.
 #'
 #' @return These should be fairly obvious from the name of the function
 #'
 #' @author A. Jonathan R. Godfrey
 #'
 #' @name Internal
-#' @aliases NULL FindCSSFile InQuotes nNonMissing
+#' @aliases NULL InQuotes 
 #' @export
 InQuotes <- function(x) {
   Out <- paste0('"', x, '"')

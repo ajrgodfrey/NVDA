@@ -45,6 +45,7 @@ def write_r_script(templates: dict[str, list[str]], output_path: Path) -> None:
 #' names(whisker_list)
 #' whisker_list[["GetData.Rmd"]]
 #' @keywords internal
+#' @export
 """
     output += "whisker_list <- list(\n"
     output += ",\n".join(entries)

@@ -12,6 +12,7 @@
 #' names(whisker_list)
 #' whisker_list[["GetData.Rmd"]]
 #' @keywords internal
+#' @export
 whisker_list <- list(
   "ANCOVA.Rmd" = c("DataName", "ResponseName", "Covariate", "FactorName"),
   "Bartlett.Rmd" = c("DataName", "ResponseName", "FactorName"),

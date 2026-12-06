@@ -11,6 +11,8 @@ Roxygen: list(markdown = TRUE)
 URL: https://github.com/ajrgodfrey/NVDA, https://ajrgodfrey.github.io/NVDA/
 BugReports: https://github.com/ajrgodfrey/NVDA/issues
 Imports: 
+    whisker
+depends:
     BrailleR (>= 1.1.0),
     broom,
     dplyr,
@@ -19,8 +21,7 @@ Imports:
     knitr,
     lmtest,
     multcomp,
-    rstatix,
-    whisker
+    rstatix
 Remotes: 
     ajrgodfrey/BrailleR
 Suggests: 
