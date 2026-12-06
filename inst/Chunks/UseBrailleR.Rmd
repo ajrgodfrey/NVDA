@@ -1,0 +1,9 @@
+
+```{r}
+#| label: "getBrailleR"
+#| include: FALSE
+suppressPackageStartupMessages(library(BrailleR))
+# GoSighted()
+# either delete this entire chunk or the # sign on the previous line to stop BrailleR's output
+```
+

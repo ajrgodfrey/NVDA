@@ -15,6 +15,7 @@ knitr::opts_chunk$set(
 ```{r}
 #| label: "{{VarName}}BasicSummaries"
 {{VarName}} = {{DataName}}${{VarName}}
+{{VarName}}.obs =  {{VarName}}[!is.na({{VarName}})]
 {{VarName}}.count = {{VarName}} |> length()
 {{VarName}}.unique = {{VarName}} |> unique() |> length()
 {{VarName}}.Nobs = sum(!is.na({{VarName}}))
@@ -67,7 +68,7 @@ Value | `r {{VarName}}.IQR` | `r {{VarName}}.sd` | `r {{VarName}}.var`
 #| label: "{{VarName}}Hist"
 #| fig-cap: "Histogram of {{VarName}}"
 #| fig-height: 5
-{{DataName}} |> ggplot(aes(x = {{ResponseName}})) + geom_histogram() 
+{{DataName}} |> ggplot(aes(x = {{VarName}})) + geom_histogram() 
 ```   
 
 
@@ -95,18 +96,18 @@ CV = nortest::cvm.test({{VarName}})
 LI = nortest::lillie.test({{VarName}})
 PE = nortest::pearson.test({{VarName}})
 SF = nortest::sf.test({{VarName}})
+JB = moments::jarque.test({{VarName}}.obs) # not capable of handling NAs.
 data.frame(
   Statistic = c(
     SW$statistic,    AD$statistic,    CV$statistic,
-    LI$statistic,    PE$statistic,    SF$statistic  ),
+    LI$statistic,    PE$statistic,    SF$statistic,    JB$statistic  ),
   `P Value` = c(    SW$p.value,
     AD$p.value,    CV$p.value,    LI$p.value,
-    PE$p.value,    SF$p.value  ),
+    PE$p.value,    SF$p.value,    JB$p.value  ),
   row.names = c(    "Shapiro-Wilk",
     "Anderson-Darling",    "Cramer-von Mises",    "Lilliefors (Kolmogorov-Smirnov)",
-    "Pearson chi-square",    "Shapiro-Francia"  )
+    "Pearson chi-square",    "Shapiro-Francia", "Jarque-Bera" )
 ) |> kable()
-
 ```
 
 

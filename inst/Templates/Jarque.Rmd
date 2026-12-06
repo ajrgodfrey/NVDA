@@ -1,5 +1,7 @@
 ## Jarque-Bera test for normality
 
+N.B. only works for variables with no missingness.
+
 ```{r}
 #| label = "GetMomentsPkg"
 library(moments)

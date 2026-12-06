@@ -1,0 +1,11 @@
+
+```{r}
+#| label: setup
+#| include: FALSE
+knitr::opts_chunk$set(
+  echo = FALSE,        # Hide R code
+  fig.align = "center", # Centre figures
+  fig.width = 7,       # Default figure width in inches
+  comment = NA         # Remove ## from output
+)
+```

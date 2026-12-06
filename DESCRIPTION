@@ -8,7 +8,6 @@ Description: Techniques that hope to replace the graphical tools sighted people 
 License: GPL (>= 3)
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
-RoxygenNote: 7.2.3
 URL: https://github.com/ajrgodfrey/NVDA, https://ajrgodfrey.github.io/NVDA/
 BugReports: https://github.com/ajrgodfrey/NVDA/issues
 Imports: 
@@ -26,4 +25,5 @@ Remotes:
     ajrgodfrey/BrailleR
 Suggests: 
     spelling
-Language: en-UK
+Language: en-GB
+Config/roxygen2/version: 8.1.2
